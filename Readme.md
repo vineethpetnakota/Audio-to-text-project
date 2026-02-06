@@ -1,40 +1,47 @@
----
+# AI Audio Transcription & Question Extractor
 
-# Audio to Text Project
-
-An automated Python-based solution designed to transcribe spoken audio into written text. This project streamlines the transcription process by handling file conversions and managing long-duration recordings automatically.
+A powerful, end-to-end Python tool that uses **OpenAI's Whisper** model to transcribe audio files into text with high accuracy. Beyond simple transcription, this tool intelligently extracts questions and generates time-stamped logs, making it perfect for analyzing interviews, lectures, or meetings.
 
 ---
 
-## 💡 Project Overview
+## 💡 Overview
 
-Manual transcription is a tedious task. This project provides a reliable way to convert audio recordings into text using the **Google Speech Recognition engine**. It is built to be robust, ensuring that even large audio files are processed without interruption by breaking them down into smaller, manageable segments.
+This project provides a seamless "one-cell" experience in Google Colab to convert speech into structured text. By using the **Whisper** model, it goes beyond basic speech-to-text by supporting multiple languages, providing precise timestamps, and identifying key questions asked throughout the audio.
 
 ---
 
 ## ✨ Key Features
 
-* **Format Compatibility**: Seamlessly handles various audio formats by converting them into the required WAV format for processing.
-* **Large File Support**: Automatically splits long audio recordings into smaller "chunks" to ensure the transcription engine can process them without timing out.
-* **High Accuracy**: Utilizes advanced recognition algorithms to capture spoken words effectively.
-* **Automated Export**: Once the process is finished, the tool generates a clean text file containing the full transcription for easy use.
+* **OpenAI Whisper Integration**: Uses state-of-the-art AI for transcription that understands context, accents, and technical terms.
+* **Question Extraction**: Automatically identifies and pulls out questions from the transcript for quick review.
+* **Smart Timestamps**: Generates `[hh:mm:ss]` markers for every segment, allowing you to find specific moments in the original audio easily.
+* **Multi-Model Support**: Easily switch between `tiny`, `base`, `small`, `medium`, and `large` models depending on your need for speed vs. accuracy.
+* **Automated Environment Setup**: Automatically installs all necessary dependencies (FFmpeg, Whisper, Torch) directly within the notebook.
 
 ---
 
 ## ⚙️ How It Works
 
-1. **Preprocessing**: The application takes your input audio file and standardizes its format and quality.
-2. **Segmentation**: The audio is sliced into shorter segments. This ensures that the transcription stays synchronized and avoids errors common with very large files.
-3. **Recognition**: Each segment is sent to the recognition engine to be translated into text.
-4. **Consolidation**: The individual text segments are merged back together into a single, cohesive transcript.
+1. **Environment Setup**: The script checks for and installs `ffmpeg` (for audio processing) and the `whisper` library.
+2. **Audio Upload**: You can upload any common audio format directly to the Colab environment.
+3. **AI Transcription**: The Whisper model processes the audio, utilizing GPU acceleration (if available) to convert speech to text.
+4. **Post-Processing**:
+* The text is formatted into readable paragraphs.
+* Timestamps are attached to each dialogue segment.
+* A specialized regex filter extracts sentences ending in question marks.
+
+
+5. **Output**: The tool provides a full transcript and a summarized list of questions found.
 
 ---
 
 ## 🛠️ Built With
 
-* **Python**: The core programming language.
-* **SpeechRecognition**: For accessing the Google Speech API.
-* **Pydub**: For high-level audio manipulation and segmenting.
+* **OpenAI Whisper**: For the core AI transcription engine.
+* **FFmpeg**: For handling and decoding various audio file formats.
+* **PyTorch**: For high-performance model inference.
+* **Google Colab**: Optimized for a cloud-based, zero-setup user experience.
+* **Tqdm**: For displaying real-time progress bars during processing.
 
 ---
 
@@ -42,6 +49,7 @@ Manual transcription is a tedious task. This project provides a reliable way to 
 
 **Vineeth Petnakota**
 
-* **GitHub**: [@vineethpetnakota](https://www.google.com/search?q=https://github.com/vineethpetnakota)
+* **GitHub**: [@vineethpetnakota]
 
 ---
+
